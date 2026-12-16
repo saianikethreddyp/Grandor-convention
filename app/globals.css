@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #f4f4f5;
+  --color-line: #dfe0e3;
+  --color-field: #8b9099;
+  --color-ink: #23262b;
+  --color-ink-hover: #3a3e45;
+  --color-muted: #5c616a;
+  --color-gold: #b8923a;
+  --color-gold-deep: #7d5d14;
+  --color-gold-wash: #fbf6ea;
+  --color-danger: #b3261e;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  label:has(input[type="radio"], input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  /* One icon weight everywhere */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
